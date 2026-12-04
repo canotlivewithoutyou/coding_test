@@ -1,37 +1,30 @@
 N, M = map(int, input().split())
-items = [int(input()) for _ in range(N)]
+arr = [int(input()) for _ in range(N)]
 
-isTrue = True
-
-def solution(arr):
-    global isTrue
-
-    cnt = 1
-    std = 0
+while True:
     result = []
-    isTrue = False
+    i = 0
 
-    for i in range(1, len(arr) + 1):
+    while i < len(arr):
+        j = i + 1
 
-        if i < len(arr) and arr[std] == arr[i]:
-            cnt += 1
+        # 같은 숫자가 연속되는 구간의 끝 찾기
+        while j < len(arr) and arr[i] == arr[j]:
+            j += 1
 
-        else:
-            if cnt >= M:
-                isTrue = True
-            else:
-                result.extend(arr[std:i])
+        # 폭발하지 않는 폭탄만 저장
+        if j - i < M:
+            result.extend(arr[i:j])
 
-            std = i
-            cnt = 1
+        # 다음 구간으로 이동
+        i = j
 
-    return result
+    # 폭발한 폭탄이 없다면 종료
+    if len(arr) == len(result):
+        break
 
+    arr = result
 
-while isTrue:
-    items = solution(items)
-
-print(len(items))
-
-for item in items:
-    print(item)
+print(len(arr))
+for num in arr:
+    print(num)
